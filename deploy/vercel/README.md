@@ -21,3 +21,13 @@ Deploy this directory rather than the repository root. The local application and
 submission ZIP are independent of this Vercel entry point. The returned deployment URL
 does not rotate when the Ubuntu application restarts. The project is managed in the
 owner's Vercel account and the public project domain is `database-cxs885187.vercel.app`.
+
+The Vercel project uses this directory as its repository root and
+`codex/database-vercel` as its production branch. GitHub `master` is unchanged.
+On the server, `vocabulary.service` remains enabled and `vocabulary-tunnel.service`
+is disabled. Only the dedicated `vocabulary-vercel` Nginx virtual host is added;
+the existing HippoArk site configurations are retained.
+
+The migration was checked with a real browser: HTTP Basic login, the full vocabulary
+table with 106 words, model health and a live Agent ranking request all worked
+through the fixed Vercel domain after the old tunnel was stopped.

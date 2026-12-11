@@ -47,7 +47,7 @@ The system Agent uses LangChain against DeepSeek's OpenAI-compatible chat API. I
 
 ## Server demo
 
-The server demo keeps its SQLite database at `/srv/database/data/vocabulary.sqlite3`. Its server-only `.env` sets `DATABASE_PATH`, `APP_USERNAME`, `APP_PASSWORD`, and `ALLOWED_HOSTS=82.156.102.68,*.trycloudflare.com`. Keep the `.env` private and out of Git. Uvicorn listens only on loopback port 8088, and a separate Cloudflare Quick Tunnel provides the public HTTPS URL. The generated password is for this demo only.
+The server demo is available at [database-cxs885187.vercel.app](https://database-cxs885187.vercel.app). Vercel provides the fixed HTTPS website address, while FastAPI and SQLite continue to run on the Ubuntu server. The database stays at `/srv/database/data/vocabulary.sqlite3`; Uvicorn listens only on loopback port 8088. The database Cloudflare Tunnel is disabled. See [the Vercel deployment notes](deploy/vercel/README.md) for the origin connection and environment configuration. Keep the server `.env` private and out of Git. The generated login password is for this demo only.
 
 ## Import the existing Excel vocabulary
 
