@@ -1,9 +1,12 @@
 import https from 'node:https';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-
-// This file stays server-side. origin.json is provisioned separately and excluded from Git.
-const origin = JSON.parse(readFileSync(fileURLToPath(new URL('../origin.json', import.meta.url)), 'utf8'));
+// Only origin connection settings are stored on Vercel. The LLM key and SQLite
+// data stay on the Ubuntu server.
+const origin = {
+  ip: process.env.VOCABULARY_ORIGIN_IP,
+  key: process.env.VOCABULARY_ORIGIN_KEY,
+  ca: process.env.VOCABULARY_ORIGIN_CA,
+};
+if (!origin.ip || !origin.key || !origin.ca) throw new Error('Missing vocabulary origin configuration');
 const hopHeaders = new Set([
   'connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization',
   'te', 'trailer', 'transfer-encoding', 'upgrade',

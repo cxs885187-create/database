@@ -4,8 +4,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/proxy.mjs": {
-      "maxDuration": 300,
-      "includeFiles": "origin.json"
+      "maxDuration": 300
     }
   },
   "rewrites": [

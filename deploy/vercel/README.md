@@ -12,12 +12,12 @@ disabling certificate verification. Existing Nginx virtual hosts are left unchan
 The server needs the Vercel host in its `ALLOWED_HOSTS` setting. Nginx supplies the public
 HTTPS hostname to FastAPI so the existing same-origin write protection still works.
 
-Before deployment, provision a private `origin.json` in this directory with `ip`, `key`
-and `ca` fields matching the server origin. This file is excluded from Git and bundled
-only with the server function. Never place it under `public/`, and never include the
-LLM API key or vocabulary database in a Vercel deployment.
+Before deployment, configure `VOCABULARY_ORIGIN_IP`, `VOCABULARY_ORIGIN_KEY` and
+`VOCABULARY_ORIGIN_CA` as encrypted Vercel environment variables matching the server
+origin. Do not commit origin credentials or place them under `public/`. Never include
+the LLM API key or vocabulary database in a Vercel deployment.
 
 Deploy this directory rather than the repository root. The local application and the
 submission ZIP are independent of this Vercel entry point. The returned deployment URL
-does not rotate when the Ubuntu application restarts. Claim the project to manage its
-ownership and future deployments.
+does not rotate when the Ubuntu application restarts. The project is managed in the
+owner's Vercel account and the public project domain is `database-cxs885187.vercel.app`.
