@@ -7,3 +7,5 @@ data/
 output/
 .playwright-cli/
 *.log
+/tmp/
+/deploy/vercel/origin.json
